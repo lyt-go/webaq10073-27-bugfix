@@ -41,7 +41,56 @@
           <button type="submit">签发回执</button>
         </form>
         <p id="acceptance-status" role="status"></p>
-        <button id="export" type="button" disabled>下载试测回执</button>
+      </section>
+      <section aria-labelledby="query-title">
+        <h2 id="query-title">按回执编号查询并下载</h2>
+        <form id="query">
+          <label>回执编号 <input name="receiptId" required maxlength="64" placeholder="粘贴原回执编号"></label>
+          <button type="submit">查询</button>
+          <button id="query-export" type="button" disabled>导出该回执</button>
+        </form>
+        <p id="query-status" role="status"></p>
+        <div id="query-result" aria-live="polite"></div>
+      </section>
+      <section aria-labelledby="ledger-title">
+        <h2 id="ledger-title">已签发回执</h2>
+        <p id="ledger-empty" hidden>还没有已签发的回执。</p>
+        <table id="receipt-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">回执编号</th>
+              <th scope="col">方案</th>
+              <th scope="col">形态</th>
+              <th scope="col">实际传输 B</th>
+              <th scope="col">当前预算 B</th>
+              <th scope="col">原始预算 B</th>
+              <th scope="col">结论</th>
+              <th scope="col">预算更正</th>
+              <th scope="col">回执文件</th>
+              <th scope="col">领取</th>
+            </tr>
+          </thead>
+          <tbody id="receipt-rows"></tbody>
+        </table>
+      </section>
+      <section aria-labelledby="delivery-title">
+        <h2 id="delivery-title">领取与交付</h2>
+        <p id="delivery-empty" hidden>还没有领取记录。</p>
+        <table id="delivery-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">领取编号</th>
+              <th scope="col">回执编号</th>
+              <th scope="col">受理时预算 B</th>
+              <th scope="col">受理时传输 B</th>
+              <th scope="col">当前资格</th>
+              <th scope="col">状态</th>
+              <th scope="col">办理</th>
+            </tr>
+          </thead>
+          <tbody id="delivery-rows"></tbody>
+        </table>
+        <p id="delivery-note">受理时冻结的授权用于完成手中这一笔；预算更正只约束更正后的新领取。</p>
       </section>
     </main>
     <script type="module" src="./chunk-trials/main.js"></script>

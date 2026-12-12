@@ -12,3 +12,14 @@ button { background: #164d3b; color: white; cursor: pointer; }
 button:disabled { background: #52615d; cursor: default; }
 ul { margin: .5rem 0 0; }
 output { font-weight: 600; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }
+th, td { border: 1px solid #ccdad3; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+th { background: #eef4f1; }
+td input { width: 8rem; }
+td button + button { margin-left: .35rem; }
+td .hint { display: block; color: #5c7169; font-size: .8rem; margin-top: .25rem; }
+.error { color: #9b2c2c; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; margin: .5rem 0 0; }
+dt { font-weight: 600; color: #33504a; }
+dd { margin: 0; }
+#delivery-note { color: #5c7169; font-size: .9rem; }
